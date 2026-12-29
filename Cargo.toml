@@ -1,0 +1,70 @@
+[package]
+name = "ijl15"
+version = "0.1.0"
+edition = "2024"
+description = "Minimal essential ijl15.dll for 0627 (1.180.2.1) DNF.exe"
+
+[lib]
+name = "ijl15"
+crate-type = ["cdylib"]
+
+[dependencies]
+miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Kernel",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+# Retain PDB debug symbols for crash diagnostics
+debug = true
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+unreachable_pub = "warn"
+unused_qualifications = "warn"
+
+[lints.clippy]
+# 平衡工程派（Astral uv/ruff + Embark/Bevy 精选，针对 Windows DLL/FFI 微调）
+all = { level = "warn", priority = -2 }
+pedantic = { level = "warn", priority = -1 }
+
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+empty_drop = "warn"
+redundant_clone = "warn"
+clone_on_ref_ptr = "warn"
+get_unwrap = "warn"
+undocumented_unsafe_blocks = "warn"
+mutex_integer = "warn"
+rc_buffer = "warn"
+rc_mutex = "warn"
+rest_pat_in_fully_bound_structs = "warn"
+exit = "warn"
+
+# 放行 pedantic 中高噪音规则及底层 FFI 数值转换规则
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+doc_markdown = "allow"
+similar_names = "allow"
+too_many_lines = "allow"
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_sign_loss = "allow"

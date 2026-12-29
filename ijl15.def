@@ -1,0 +1,8 @@
+LIBRARY ijl15
+EXPORTS
+    ijlGetLibVersion = _ijlGetLibVersion@0
+    ijlInit          = _ijlInit@4
+    ijlFree          = _ijlFree@4
+    ijlRead          = _ijlRead@8
+    ijlWrite         = _ijlWrite@8
+    ijlErrorStr      = _ijlErrorStr@4

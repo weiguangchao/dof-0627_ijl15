@@ -2507,7 +2507,7 @@ mod tests {
         }
         assert!(input.parse::<u32>().is_ok());
         assert!(!edit_code_input(&mut input, CodeKey::Cancel));
-        assert!(input.is_empty());
+        assert_eq!(input, "");
     }
 
     #[test]

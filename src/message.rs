@@ -22,8 +22,8 @@ pub(crate) fn sc01_decrypt(blob: &[u8]) -> Option<Vec<u8>> {
 
     let mut plain = Vec::with_capacity(padded_len);
     let mut key = SC01_KEY;
-    for chunk in payload[..padded_len].chunks_exact(4) {
-        let cipher = u32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]);
+    for chunk in payload[..padded_len].as_chunks::<4>().0 {
+        let cipher = u32::from_le_bytes(*chunk);
         let word = cipher ^ key;
         key ^= word;
         plain.extend_from_slice(&word.to_le_bytes());

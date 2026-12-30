@@ -138,9 +138,10 @@ pub(crate) fn save_rapid_fire_config(base_dir: &Path, cfg: &RapidFireConfig) -> 
 
 #[cfg(any(windows, test))]
 pub(crate) fn load_auto_pickup_config(base_dir: &Path) -> AutoPickupConfig {
-    fs::read_to_string(base_dir.join(LAUNCHER_CONFIG_FILE))
-        .map(|content| parse_auto_pickup_fields(&content))
-        .unwrap_or_default()
+    match fs::read_to_string(base_dir.join(LAUNCHER_CONFIG_FILE)) {
+        Ok(content) => parse_auto_pickup_fields(&content),
+        Err(_) => AutoPickupConfig::default(),
+    }
 }
 
 #[cfg(any(windows, test))]

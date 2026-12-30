@@ -500,7 +500,7 @@ mod tests {
         let mut s = state(true, &[]);
         s.add_code(6515);
         assert_eq!(s.add_code(6515).codes, vec![6515]);
-        assert!(s.remove_code(6515).codes.is_empty());
+        assert_eq!(s.remove_code(6515).codes, Vec::<u32>::new());
         for code in 0..(MAX_PICKUP_CODES as u32 + 5) {
             s.add_code(code);
         }

@@ -16,6 +16,9 @@ export const REQUIRED_EXPORTS = [
   "ijlWrite",
 ];
 
+// MSVC link.exe may also export `DllMain` alongside the .def exports.
+const OPTIONAL_EXPORTS = new Set(["DllMain"]);
+
 const readCString = (buffer, offset) => {
   let end = offset;
   while (end < buffer.length && buffer[end] !== 0) {
@@ -134,7 +137,7 @@ const main = () => {
     );
   }
   const unexpected = info.exports.filter(
-    (name) => !REQUIRED_EXPORTS.includes(name)
+    (name) => !REQUIRED_EXPORTS.includes(name) && !OPTIONAL_EXPORTS.has(name)
   );
   if (unexpected.length > 0) {
     throw new Error(
